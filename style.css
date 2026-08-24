@@ -56,3 +56,12 @@ button:hover{
 .zero{
   grid-column: span 2;
 }
+.equal{
+  background: #00d4ff;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+}
+.equal:hover{
+  background: 00b8dd;
+}
