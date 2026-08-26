@@ -12,7 +12,14 @@ numbers.forEach(function(number){
       calculated = false;
     }
     if (number.value === "."){
-      if (display.value.includes(".")) {
+      const lastOperator = Math.max(
+        display.value.lastIndexOf("+"),
+        display.value.lastIndexOf("-"),
+        display.value.lastIndexOf("*"),
+        display.value.lastIndexOf("/")
+    );
+    const currentNumber = display.value.slice(lastOperator + 1);
+      if (currentNumber.includes(".")) {
         return;
       }
     }
@@ -38,6 +45,7 @@ operators.forEach(function(operator){
       return;
     }
     display.value += operator.value;
+    calculated = false
   });
 });
 equalBtn.addEventListener("click", function(){
